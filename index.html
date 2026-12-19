@@ -84,14 +84,25 @@ tr.g td:first-child{box-shadow:inset 4px 0 var(--ok)}tr.y td:first-child{box-sha
 .rev input.ragu{background:color-mix(in srgb,var(--warn) 30%,var(--bg));border-color:var(--warn)}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px}
 .thumbs img{height:84px;border-radius:6px;border:1px solid var(--rule)}
+.guide ol.steps{list-style:none;padding:0;margin:8px 0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.guide ol.steps li{background:var(--panel);border-radius:10px;padding:14px}
+.guide ol.steps b.k{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--teal);color:light-dark(#fff,#0d1416);align-items:center;justify-content:center;margin-right:8px}
+.guide ol.steps h3{font:600 17px/1.3 Inter,system-ui,sans-serif;margin:0 0 6px;display:flex;align-items:center}
+.guide ol.steps p{margin:0;color:var(--mut);font-size:15px}
+.guide ul{margin:6px 0 14px;padding-left:20px;color:var(--mut);font-size:15px}
+.xt{font-size:12px;white-space:nowrap}
+.xt th,.xt td{border:1px solid var(--rule);padding:4px 6px;text-align:center;color:var(--ink)}
+.xt thead th{background:color-mix(in srgb,var(--teal) 14%,var(--bg));font-weight:600}
+.xt td:nth-child(2){text-align:left}
+.xt tr.sum td{background:color-mix(in srgb,var(--warn) 22%,var(--bg));font-weight:600}
 .flow summary{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(24px,4vw,32px);color:var(--ink);gap:10px}
 .flow summary::after{content:"Buka";font:600 14px Inter,system-ui,sans-serif;color:var(--teal);margin-left:auto}
 .flow[open] summary::after{content:"Tutup"}
-.flow ol{list-style:none;margin:8px 0 0;padding:0;max-width:760px}
-.flow li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;position:relative;padding-bottom:18px}
-.flow li::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--rule)}
-.flow li:last-child::before{display:none}
-.flow .n{width:40px;height:40px;border-radius:50%;background:var(--teal);color:light-dark(#fff,#0d1416);display:flex;align-items:center;justify-content:center;font-weight:700;grid-row:span 2}
+.fl{list-style:none;margin:8px 0 0;padding:0;max-width:760px}
+.fl li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;position:relative;padding-bottom:18px}
+.fl li::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--rule)}
+.fl li:last-child::before{display:none}
+.fl .n{width:40px;height:40px;border-radius:50%;background:var(--teal);color:light-dark(#fff,#0d1416);display:flex;align-items:center;justify-content:center;font-weight:700;grid-row:span 2}
 .flow h3{font:600 17px/1.3 Inter,system-ui,sans-serif;margin:8px 0 4px}
 .flow p{margin:0;color:var(--mut);font-size:15px}
 .flow .who{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;margin-right:6px;vertical-align:2px;background:var(--panel);color:var(--ink);border:1px solid var(--rule)}
@@ -104,7 +115,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;c
 </head>
 <body>
 <div id="root"><p style="padding:24px">Memuat rekap…</p></div>
-<script type="application/json" id="state">{"sample":true,"schools":[{"id":"s01","name":"SD Telkom Batam","level":"SD","target":150},{"id":"s02","name":"SD Telkom Padang","level":"SD","target":125},{"id":"s03","name":"SD Telkom Makassar","level":"SD","target":160},{"id":"s04","name":"SMP Telkom Purwokerto","level":"SMP","target":230},{"id":"s05","name":"SMP Telkom Bandung","level":"SMP","target":155},{"id":"s06","name":"SMP Telkom Padang","level":"SMP","target":155},{"id":"s07","name":"SMP Telkom Batam","level":"SMP","target":255},{"id":"s08","name":"SMA Telkom Bandung","level":"SMA","target":285},{"id":"s09","name":"SMK Telkom Medan","level":"SMK","target":280},{"id":"s10","name":"SMK Telkom Medan 2","level":"SMK","target":350},{"id":"s11","name":"SMK Telkom Lampung","level":"SMK","target":405},{"id":"s12","name":"SMK Telkom Banjarbaru","level":"SMK","target":270},{"id":"s13","name":"SMK Telkom Makassar","level":"SMK","target":385},{"id":"s14","name":"SMK Telkom Bandung","level":"SMK","target":310},{"id":"s15","name":"SMK Pariwisata Telkom Bandung","level":"SMK","target":265},{"id":"s16","name":"SMK Telkom Jakarta","level":"SMK","target":280},{"id":"s17","name":"SMK Telkom Purwokerto","level":"SMK","target":370},{"id":"s18","name":"SMK Telkom Malang","level":"SMK","target":365},{"id":"s19","name":"SMK Telkom Sidoarjo","level":"SMK","target":275}],"weeks":[{"date":"2026-08-28","rows":{"s01":[13,12,10],"s02":[16,13,10],"s03":[14,11,9],"s04":[39,33,25],"s05":[29,23,19],"s06":[23,19,16],"s07":[40,33,27],"s08":[10,9,7],"s09":[20,17,13],"s10":[16,13,11],"s11":[21,18,14],"s12":[19,15,12],"s13":[15,13,11],"s14":[19,15,13],"s15":[17,14,11],"s16":[22,17,13],"s17":[25,21,16],"s18":[25,22,18],"s19":[12,10,8]}},{"date":"2026-09-04","rows":{"s01":[19,17,14],"s02":[18,16,13],"s03":[19,15,12],"s04":[49,42,33],"s05":[32,28,24],"s06":[34,27,23],"s07":[47,42,35],"s08":[15,13,10],"s09":[27,21,16],"s10":[20,17,13],"s11":[31,25,19],"s12":[24,20,16],"s13":[20,18,15],"s14":[24,21,17],"s15":[23,19,16],"s16":[28,23,17],"s17":[29,25,21],"s18":[39,32,24],"s19":[16,13,11]}},{"date":"2026-09-11","rows":{"s01":[24,21,17],"s02":[26,21,16],"s03":[23,19,15],"s04":[64,55,41],"s05":[54,43,32],"s06":[40,36,28],"s07":[76,59,47],"s08":[17,14,12],"s09":[34,28,22],"s10":[25,22,17],"s11":[34,27,22],"s12":[31,25,20],"s13":[32,27,21],"s14":[29,25,20],"s15":[30,26,20],"s16":[29,26,22],"s17":[41,34,28],"s18":[43,39,31],"s19":[22,18,15]}},{"date":"2026-09-18","rows":{"s01":[29,25,21],"s02":[32,25,21],"s03":[27,24,19],"s04":[80,67,52],"s05":[54,47,40],"s06":[51,42,36],"s07":[89,73,57],"s08":[24,19,15],"s09":[36,33,26],"s10":[30,27,21],"s11":[44,34,29],"s12":[36,33,25],"s13":[38,30,24],"s14":[42,33,26],"s15":[40,31,24],"s16":[42,35,27],"s17":[52,46,35],"s18":[59,46,37],"s19":[29,23,18]}},{"date":"2026-09-25","rows":{"s01":[34,28,24],"s02":[35,28,24],"s03":[36,29,23],"s04":[82,72,62],"s05":[65,55,47],"s06":[62,56,42],"s07":[114,93,69],"s08":[26,22,18],"s09":[47,41,33],"s10":[41,32,24],"s11":[52,46,35],"s12":[44,37,30],"s13":[44,37,29],"s14":[43,38,31],"s15":[49,40,30],"s16":[43,38,32],"s17":[62,55,42],"s18":[67,54,46],"s19":[34,26,20]}},{"date":"2026-10-02","rows":{"s01":[42,36,29],"s02":[41,35,29],"s03":[41,35,27],"s04":[114,88,73],"s05":[84,73,55],"s06":[69,60,51],"s07":[121,97,82],"s08":[36,29,22],"s09":[58,48,39],"s10":[42,36,29],"s11":[59,52,40],"s12":[47,43,36],"s13":[50,41,34],"s14":[48,43,36],"s15":[54,46,34],"s16":[53,48,38],"s17":[85,66,49],"s18":[80,62,52],"s19":[34,30,24]}},{"date":"2026-10-09","rows":{"s01":[48,42,33],"s02":[52,47,35],"s03":[49,38,30],"s04":[120,101,84],"s05":[102,83,65],"s06":[100,77,58],"s07":[127,111,93],"s08":[40,32,24],"s09":[75,58,43],"s10":[48,39,34],"s11":[64,58,47],"s12":[60,50,41],"s13":[64,52,41],"s14":[57,49,41],"s15":[56,48,39],"s16":[59,53,44],"s17":[85,68,57],"s18":[81,70,60],"s19":[43,34,28]}},{"date":"2026-10-16","rows":{"s01":[55,49,37],"s02":[56,48,39],"s03":[53,41,35],"s04":[144,113,96],"s05":[118,94,74],"s06":[100,82,66],"s07":[158,125,106],"s08":[43,36,29],"s09":[81,63,50],"s10":[61,48,38],"s11":[84,67,52],"s12":[77,63,47],"s13":[64,52,45],"s14":[71,60,49],"s15":[62,51,44],"s16":[69,58,48],"s17":[107,84,63],"s18":[106,85,68],"s19":[52,41,31]}},{"date":"2026-10-23","rows":{"s01":[63,55,42],"s02":[70,55,44],"s03":[59,51,38],"s04":[154,135,106],"s05":[124,101,83],"s06":[106,94,74],"s07":[192,148,119],"s08":[44,37,31],"s09":[81,68,56],"s10":[70,58,43],"s11":[84,69,59],"s12":[77,63,52],"s13":[82,70,52],"s14":[81,73,55],"s15":[75,65,50],"s16":[86,70,55],"s17":[107,84,72],"s18":[120,102,77],"s19":[58,47,35]}},{"date":"2026-10-30","rows":{"s01":[72,61,47],"s02":[70,56,48],"s03":[61,52,43],"s04":[157,142,119],"s05":[124,110,92],"s06":[122,109,82],"s07":[220,173,133],"s08":[51,41,35],"s09":[94,73,62],"s10":[73,58,47],"s11":[91,82,66],"s12":[93,73,59],"s13":[82,70,57],"s14":[92,75,61],"s15":[89,74,56],"s16":[88,78,62],"s17":[112,97,80],"s18":[131,111,87],"s19":[60,49,39]}},{"date":"2026-11-06","rows":{"s01":[72,65,51],"s02":[85,70,53],"s03":[73,58,48],"s04":[188,164,130],"s05":[147,126,100],"s06":[135,118,90],"s07":[226,192,145],"s08":[53,46,39],"s09":[104,86,69],"s10":[81,67,52],"s11":[107,96,73],"s12":[98,80,65],"s13":[96,76,63],"s14":[94,79,67],"s15":[107,83,63],"s16":[100,78,67],"s17":[134,112,89],"s18":[142,124,95],"s19":[65,58,43]}},{"date":"2026-11-13","rows":{"s01":[94,74,57],"s02":[88,70,59],"s03":[73,60,51],"s04":[238,184,142],"s05":[165,139,111],"s06":[137,118,99],"s07":[226,192,160],"s08":[59,49,43],"s09":[105,90,75],"s10":[82,68,57],"s11":[114,96,79],"s12":[98,82,71],"s13":[98,88,69],"s14":[104,89,72],"s15":[109,88,68],"s16":[100,90,73],"s17":[141,127,96],"s18":[155,124,104],"s19":[67,58,47]}},{"date":"2026-11-20","rows":{"s01":[94,74,62],"s02":[101,84,63],"s03":[82,67,58],"s04":[238,184,156],"s05":[184,148,120],"s06":[165,133,107],"s07":[227,203,173],"s08":[68,55,46],"s09":[117,101,81],"s10":[106,82,62],"s11":[114,101,86],"s12":[119,93,75],"s13":[115,98,75],"s14":[121,96,79],"s15":[109,94,73],"s16":[115,99,80],"s17":[161,131,105],"s18":[169,143,112],"s19":[79,63,51]}},{"date":"2026-11-27","rows":{"s01":[94,78,66],"s02":[101,84,68],"s03":[91,73,63],"s04":[260,224,168],"s05":[208,165,130],"s06":[172,136,117],"s07":[289,242,187],"s08":[83,65,50],"s09":[125,104,88],"s10":[106,88,66],"s11":[126,110,93],"s12":[129,103,83],"s13":[119,101,81],"s14":[127,103,84],"s15":[114,101,80],"s16":[115,101,86],"s17":[161,136,114],"s18":[187,165,123],"s19":[87,68,55]}},{"date":"2026-12-04","rows":{"s01":[112,89,71],"s02":[112,97,74],"s03":[91,79,66],"s04":[260,224,180],"s05":[215,168,139],"s06":[172,144,124],"s07":[310,252,201],"s08":[83,66,53],"s09":[141,123,93],"s10":[112,88,72],"s11":[140,115,99],"s12":[129,106,89],"s13":[126,103,87],"s14":[130,118,92],"s15":[130,111,86],"s16":[124,112,92],"s17":[177,142,123],"s18":[219,173,132],"s19":[89,73,60]}},{"date":"2026-12-11","rows":{"s01":[112,89,76],"s02":[122,97,78],"s03":[101,84,71],"s04":[276,239,194],"s05":[230,194,151],"s06":[221,173,133],"s07":[316,252,216],"s08":[87,74,58],"s09":[160,135,101],"s10":[112,89,76],"s11":[164,131,107],"s12":[129,109,94],"s13":[138,114,93],"s14":[145,128,99],"s15":[130,111,92],"s16":[151,121,99],"s17":[200,172,131],"s18":[222,173,141],"s19":[99,81,64]}},{"date":"2026-12-18","rows":{"s01":[130,105,81],"s02":[139,109,85],"s03":[111,97,76],"s04":[288,260,206],"s05":[230,194,161],"s06":[241,191,142],"s07":[387,305,230],"s08":[93,80,62],"s09":[171,135,107],"s10":[122,105,82],"s11":[164,140,114],"s12":[132,120,101],"s13":[147,124,100],"s14":[175,138,105],"s15":[136,122,99],"s16":[164,130,106],"s17":[200,178,139],"s18":[231,199,149],"s19":[101,81,69]}}]}</script>
+<script type="application/json" id="state">{"sample":true,"schools":[{"id":"s01","name":"SD Telkom Batam","level":"SD","target":150},{"id":"s02","name":"SD Telkom Makassar","level":"SD","target":125},{"id":"s03","name":"SD Telkom Padang","level":"SD","target":160},{"id":"s04","name":"SMP Telkom Bandung","level":"SMP","target":230},{"id":"s05","name":"SMP Telkom Makassar","level":"SMP","target":155},{"id":"s06","name":"SMP Telkom Purwokerto","level":"SMP","target":155},{"id":"s07","name":"SMP Telkom Padang","level":"SMP","target":255},{"id":"s08","name":"SMA Telkom Bandung","level":"SMA","target":285},{"id":"s09","name":"SMK Telkom 1 Medan","level":"SMK","target":280},{"id":"s10","name":"SMK Telkom 2 Medan","level":"SMK","target":350},{"id":"s11","name":"SMK Telkom Jakarta","level":"SMK","target":405},{"id":"s12","name":"SMK Telkom Bandung","level":"SMK","target":270},{"id":"s13","name":"SMK Pariwisata Telkom Bandung","level":"SMK","target":385},{"id":"s14","name":"SMK Telkom Purwokerto","level":"SMK","target":310},{"id":"s15","name":"SMK Telkom Malang","level":"SMK","target":265},{"id":"s16","name":"SMK Telkom Sidoarjo","level":"SMK","target":280},{"id":"s17","name":"SMK Telkom Banjarbaru","level":"SMK","target":370},{"id":"s18","name":"SMK Telkom Makassar","level":"SMK","target":365},{"id":"s19","name":"SMK Telkom Lampung","level":"SMK","target":275}],"weeks":[{"date":"2026-08-28","rows":{"s01":[13,12,10],"s02":[16,13,10],"s03":[14,11,9],"s04":[39,33,25],"s05":[29,23,19],"s06":[23,19,16],"s07":[40,33,27],"s08":[10,9,7],"s09":[20,17,13],"s10":[16,13,11],"s11":[21,18,14],"s12":[19,15,12],"s13":[15,13,11],"s14":[19,15,13],"s15":[17,14,11],"s16":[22,17,13],"s17":[25,21,16],"s18":[25,22,18],"s19":[12,10,8]}},{"date":"2026-09-04","rows":{"s01":[19,17,14],"s02":[18,16,13],"s03":[19,15,12],"s04":[49,42,33],"s05":[32,28,24],"s06":[34,27,23],"s07":[47,42,35],"s08":[15,13,10],"s09":[27,21,16],"s10":[20,17,13],"s11":[31,25,19],"s12":[24,20,16],"s13":[20,18,15],"s14":[24,21,17],"s15":[23,19,16],"s16":[28,23,17],"s17":[29,25,21],"s18":[39,32,24],"s19":[16,13,11]}},{"date":"2026-09-11","rows":{"s01":[24,21,17],"s02":[26,21,16],"s03":[23,19,15],"s04":[64,55,41],"s05":[54,43,32],"s06":[40,36,28],"s07":[76,59,47],"s08":[17,14,12],"s09":[34,28,22],"s10":[25,22,17],"s11":[34,27,22],"s12":[31,25,20],"s13":[32,27,21],"s14":[29,25,20],"s15":[30,26,20],"s16":[29,26,22],"s17":[41,34,28],"s18":[43,39,31],"s19":[22,18,15]}},{"date":"2026-09-18","rows":{"s01":[29,25,21],"s02":[32,25,21],"s03":[27,24,19],"s04":[80,67,52],"s05":[54,47,40],"s06":[51,42,36],"s07":[89,73,57],"s08":[24,19,15],"s09":[36,33,26],"s10":[30,27,21],"s11":[44,34,29],"s12":[36,33,25],"s13":[38,30,24],"s14":[42,33,26],"s15":[40,31,24],"s16":[42,35,27],"s17":[52,46,35],"s18":[59,46,37],"s19":[29,23,18]}},{"date":"2026-09-25","rows":{"s01":[34,28,24],"s02":[35,28,24],"s03":[36,29,23],"s04":[82,72,62],"s05":[65,55,47],"s06":[62,56,42],"s07":[114,93,69],"s08":[26,22,18],"s09":[47,41,33],"s10":[41,32,24],"s11":[52,46,35],"s12":[44,37,30],"s13":[44,37,29],"s14":[43,38,31],"s15":[49,40,30],"s16":[43,38,32],"s17":[62,55,42],"s18":[67,54,46],"s19":[34,26,20]}},{"date":"2026-10-02","rows":{"s01":[42,36,29],"s02":[41,35,29],"s03":[41,35,27],"s04":[114,88,73],"s05":[84,73,55],"s06":[69,60,51],"s07":[121,97,82],"s08":[36,29,22],"s09":[58,48,39],"s10":[42,36,29],"s11":[59,52,40],"s12":[47,43,36],"s13":[50,41,34],"s14":[48,43,36],"s15":[54,46,34],"s16":[53,48,38],"s17":[85,66,49],"s18":[80,62,52],"s19":[34,30,24]}},{"date":"2026-10-09","rows":{"s01":[48,42,33],"s02":[52,47,35],"s03":[49,38,30],"s04":[120,101,84],"s05":[102,83,65],"s06":[100,77,58],"s07":[127,111,93],"s08":[40,32,24],"s09":[75,58,43],"s10":[48,39,34],"s11":[64,58,47],"s12":[60,50,41],"s13":[64,52,41],"s14":[57,49,41],"s15":[56,48,39],"s16":[59,53,44],"s17":[85,68,57],"s18":[81,70,60],"s19":[43,34,28]}},{"date":"2026-10-16","rows":{"s01":[55,49,37],"s02":[56,48,39],"s03":[53,41,35],"s04":[144,113,96],"s05":[118,94,74],"s06":[100,82,66],"s07":[158,125,106],"s08":[43,36,29],"s09":[81,63,50],"s10":[61,48,38],"s11":[84,67,52],"s12":[77,63,47],"s13":[64,52,45],"s14":[71,60,49],"s15":[62,51,44],"s16":[69,58,48],"s17":[107,84,63],"s18":[106,85,68],"s19":[52,41,31]}},{"date":"2026-10-23","rows":{"s01":[63,55,42],"s02":[70,55,44],"s03":[59,51,38],"s04":[154,135,106],"s05":[124,101,83],"s06":[106,94,74],"s07":[192,148,119],"s08":[44,37,31],"s09":[81,68,56],"s10":[70,58,43],"s11":[84,69,59],"s12":[77,63,52],"s13":[82,70,52],"s14":[81,73,55],"s15":[75,65,50],"s16":[86,70,55],"s17":[107,84,72],"s18":[120,102,77],"s19":[58,47,35]}},{"date":"2026-10-30","rows":{"s01":[72,61,47],"s02":[70,56,48],"s03":[61,52,43],"s04":[157,142,119],"s05":[124,110,92],"s06":[122,109,82],"s07":[220,173,133],"s08":[51,41,35],"s09":[94,73,62],"s10":[73,58,47],"s11":[91,82,66],"s12":[93,73,59],"s13":[82,70,57],"s14":[92,75,61],"s15":[89,74,56],"s16":[88,78,62],"s17":[112,97,80],"s18":[131,111,87],"s19":[60,49,39]}},{"date":"2026-11-06","rows":{"s01":[72,65,51],"s02":[85,70,53],"s03":[73,58,48],"s04":[188,164,130],"s05":[147,126,100],"s06":[135,118,90],"s07":[226,192,145],"s08":[53,46,39],"s09":[104,86,69],"s10":[81,67,52],"s11":[107,96,73],"s12":[98,80,65],"s13":[96,76,63],"s14":[94,79,67],"s15":[107,83,63],"s16":[100,78,67],"s17":[134,112,89],"s18":[142,124,95],"s19":[65,58,43]}},{"date":"2026-11-13","rows":{"s01":[94,74,57],"s02":[88,70,59],"s03":[73,60,51],"s04":[238,184,142],"s05":[165,139,111],"s06":[137,118,99],"s07":[226,192,160],"s08":[59,49,43],"s09":[105,90,75],"s10":[82,68,57],"s11":[114,96,79],"s12":[98,82,71],"s13":[98,88,69],"s14":[104,89,72],"s15":[109,88,68],"s16":[100,90,73],"s17":[141,127,96],"s18":[155,124,104],"s19":[67,58,47]}},{"date":"2026-11-20","rows":{"s01":[94,74,62],"s02":[101,84,63],"s03":[82,67,58],"s04":[238,184,156],"s05":[184,148,120],"s06":[165,133,107],"s07":[227,203,173],"s08":[68,55,46],"s09":[117,101,81],"s10":[106,82,62],"s11":[114,101,86],"s12":[119,93,75],"s13":[115,98,75],"s14":[121,96,79],"s15":[109,94,73],"s16":[115,99,80],"s17":[161,131,105],"s18":[169,143,112],"s19":[79,63,51]}},{"date":"2026-11-27","rows":{"s01":[94,78,66],"s02":[101,84,68],"s03":[91,73,63],"s04":[260,224,168],"s05":[208,165,130],"s06":[172,136,117],"s07":[289,242,187],"s08":[83,65,50],"s09":[125,104,88],"s10":[106,88,66],"s11":[126,110,93],"s12":[129,103,83],"s13":[119,101,81],"s14":[127,103,84],"s15":[114,101,80],"s16":[115,101,86],"s17":[161,136,114],"s18":[187,165,123],"s19":[87,68,55]}},{"date":"2026-12-04","rows":{"s01":[112,89,71],"s02":[112,97,74],"s03":[91,79,66],"s04":[260,224,180],"s05":[215,168,139],"s06":[172,144,124],"s07":[310,252,201],"s08":[83,66,53],"s09":[141,123,93],"s10":[112,88,72],"s11":[140,115,99],"s12":[129,106,89],"s13":[126,103,87],"s14":[130,118,92],"s15":[130,111,86],"s16":[124,112,92],"s17":[177,142,123],"s18":[219,173,132],"s19":[89,73,60]}},{"date":"2026-12-11","rows":{"s01":[112,89,76],"s02":[122,97,78],"s03":[101,84,71],"s04":[276,239,194],"s05":[230,194,151],"s06":[221,173,133],"s07":[316,252,216],"s08":[87,74,58],"s09":[160,135,101],"s10":[112,89,76],"s11":[164,131,107],"s12":[129,109,94],"s13":[138,114,93],"s14":[145,128,99],"s15":[130,111,92],"s16":[151,121,99],"s17":[200,172,131],"s18":[222,173,141],"s19":[99,81,64]}},{"date":"2026-12-18","rows":{"s01":[130,105,81],"s02":[139,109,85],"s03":[111,97,76],"s04":[288,260,206],"s05":[230,194,161],"s06":[241,191,142],"s07":[387,305,230],"s08":[93,80,62],"s09":[171,135,107],"s10":[122,105,82],"s11":[164,140,114],"s12":[132,120,101],"s13":[147,124,100],"s14":[175,138,105],"s15":[136,122,99],"s16":[164,130,106],"s17":[200,178,139],"s18":[231,199,149],"s19":[101,81,69]}}]}</script>
 <script id="app">
 {
 const HEAD="<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Rekap SPMB mingguan</title>\n<meta name=\"claude:search\" content=\"Dashboard rekap mingguan penerimaan murid baru untuk 19 sekolah SD, SMP, SMA dan SMK. Menampilkan capaian Sudah Bayar terhadap target RKA per jenjang dan per sekolah dengan warna hijau, kuning dan merah, grafik tren mingguan, serta ringkasan WhatsApp siap salin. Admin mengunggah gambar laporan, AI membaca angkanya, lalu admin memeriksa sebelum menyimpan.\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap\">";
@@ -293,13 +304,16 @@ function reviewHTML(){
     '<p class="note" style="margin-top:0">Cocokkan dengan gambar. Sel kuning berarti AI ragu membacanya.'+(ragu?' Ada '+ragu+' sel kuning.':'')+'</p>'+
     (review.note?'<div class="msg">Catatan AI: '+esc(review.note)+'</div>':'')+
     '<datalist id="known">'+S.schools.map(s=>'<option value="'+esc(s.name)+'">').join('')+'</datalist>'+
-    '<table class="stack rev"><thead><tr><th>Sekolah</th><th>Jenjang</th><th>Pendaftar</th><th>Diterima</th><th>Sudah Bayar</th><th></th></tr></thead><tbody>'+
+    '<table class="stack rev"><thead><tr><th>Sekolah</th><th>Jenjang</th>'+(review.hasT?'<th>Target (gambar)</th>':'')+'<th>Pendaftar</th><th>Diterima</th><th>Sudah Bayar</th><th></th></tr></thead><tbody>'+
     review.rows.map((r,i)=>'<tr><td><input list="known" data-r="name" data-i="'+i+'" value="'+esc(r.name)+'" aria-label="Nama sekolah">'+(!known.has(norm(r.name))?'<small class="down">Belum ada di daftar target</small>':'')+'</td>'+
       '<td><select data-r="level" data-i="'+i+'" aria-label="Jenjang"><option value="">?</option>'+LV.map(l=>'<option'+(r.level===l?' selected':'')+'>'+l+'</option>').join('')+'</select></td>'+
+      (review.hasT?'<td><input inputmode="numeric" data-r="t" data-i="'+i+'" value="'+esc(r.t??'')+'" aria-label="Target"></td>':'')+
       ['p','d','b'].map(k=>'<td><input inputmode="numeric" data-r="'+k+'" data-i="'+i+'" value="'+esc(r[k]??'')+'" class="'+((r.ragu||[]).includes(k)||num(r[k])==null?'ragu':'')+'" aria-label="'+k+'"></td>').join('')+
       '<td><button data-act="rdel" data-i="'+i+'" aria-label="Hapus baris">✕</button></td></tr>').join('')+
     '</tbody></table><div class="row" style="margin-top:8px"><button data-act="radd">Tambah baris</button></div>'+
     '<div class="msg" id="check">'+checkHTML()+'</div>'+
+    (review.hasT?'<label class="row" style="margin:8px 0"><input type="checkbox" id="useT"'+(review.useT?' checked':'')+' style="min-height:24px;width:24px"> Pakai kolom target dari gambar sebagai target RKA</label>':'')+
+    (review.prevDate&&!S.weeks.some(w=>w.date===review.prevDate)&&!S.sample||review.prevDate&&S.sample?'<label class="row" style="margin:8px 0"><input type="checkbox" id="savePrev" checked style="min-height:24px;width:24px"> Simpan juga data minggu sebelumnya ('+esc(fd(review.prevDate,true))+') dari gambar yang sama</label>':'')+
     '<div class="row"><button class="pri" data-act="save"'+(busy?' disabled':'')+'>'+(armed==='save'?'Ya, tetap simpan':'Simpan minggu ini')+'</button><button data-act="rcancel">Batal</button></div>';
 }
 const AK={pendaftar:'p',diterima:'d',bayar:'b'};
@@ -323,19 +337,23 @@ async function readAI(){
 '3. Jenjang diambil dari judul tabel, kolom jenjang, atau awalan nama sekolah. Bila tidak jelas, isi null.\n'+
 '4. Baris Jumlah/Total jangan dimasukkan sebagai sekolah; salin angkanya ke "jumlah". Bila ada subtotal per jenjang, abaikan subtotal dan ambil total keseluruhan bila ada.\n'+
 '5. Bila ada beberapa gambar, gabungkan semuanya dan jangan hitung sekolah yang sama dua kali.\n'+
-'6. Abaikan kolom lain seperti target, kuota, AVG ACH, atau persen.\n'+
-'7. Bila tanggal laporan tertulis di gambar, isi "tanggal" dalam format YYYY-MM-DD; bila tidak ada, null.\n'+
+'6. Laporan biasanya memuat DUA blok tanggal berdampingan, masing-masing berkolom PENDAFTAR, DITERIMA, SUDAH BAYAR. Blok paling kanan (tanggal terbaru) adalah minggu ini: isi "pendaftar","diterima","bayar" dari blok itu dan "tanggal" dari judul blok itu. Blok sebelumnya isi ke "lalu" tiap sekolah dan "tanggal_lalu". Bila hanya ada satu blok, "lalu" dan "tanggal_lalu" null.\n'+
+'7. Tanggal ditulis YYYY-MM-DD; tahun dua digit seperti 26 berarti 2026 (contoh 04-Dec-26 menjadi 2026-12-04). Bila tidak ada tanggal, null.\n'+
+'7b. Salin juga kolom target sekolah (misalnya "TARGET SEKOLAH SEMENTARA") ke "target". Abaikan kolom % ACH, DEVIASI, GROWTH, AVG ACH, dan baris Prosentase.\n'+
 (known.length?'8. Daftar sekolah yang sudah dikenal: '+known.join('; ')+'. Bila sekolah di gambar adalah sekolah yang sama, pakai nama persis dari daftar ini (tanpa jenjang dalam kurung).\n':'8. Tulis nama sekolah dengan format "SD Telkom Bandung" (jenjang, Telkom, kota) bila sesuai.\n')+
-'Jawab HANYA dengan JSON berbentuk:\n{"tanggal":null,"sekolah":[{"nama":"SMK Telkom Malang","jenjang":"SMK","pendaftar":0,"diterima":0,"bayar":0,"ragu":[]}],"jumlah":{"pendaftar":null,"diterima":null,"bayar":null},"catatan":"hal yang perlu diperiksa manusia, kosongkan bila tidak ada"}';
+'Jawab HANYA dengan JSON berbentuk:\n{"tanggal":null,"tanggal_lalu":null,"sekolah":[{"nama":"SMK Telkom Malang","jenjang":"SMK","target":0,"pendaftar":0,"diterima":0,"bayar":0,"lalu":{"pendaftar":0,"diterima":0,"bayar":0},"ragu":[]}],"jumlah":{"pendaftar":null,"diterima":null,"bayar":null},"catatan":"hal yang perlu diperiksa manusia, kosongkan bila tidak ada"}';
     const res=await sample.json(prompt,{images:imgs,modelTier:'complex'});
     const kn=S.schools;
     const rows=(res&&Array.isArray(res.sekolah)?res.sekolah:[]).map(x=>{const m=kn.find(s=>norm(s.name)===norm(x.nama));
       return{name:m?m.name:String(x.nama||''),level:LV.includes(x.jenjang)?x.jenjang:(m?m.level:(LV.find(l=>norm(x.nama).startsWith(norm(l)))||'')),
-        p:ok(x.pendaftar)?Number(x.pendaftar):null,d:ok(x.diterima)?Number(x.diterima):null,b:ok(x.bayar)?Number(x.bayar):null,
+        p:ok(x.pendaftar)?Number(x.pendaftar):null,d:ok(x.diterima)?Number(x.diterima):null,b:ok(x.bayar)?Number(x.bayar):null,t:ok(x.target)?Number(x.target):null,
+        prev:x.lalu&&typeof x.lalu==='object'?[x.lalu.pendaftar,x.lalu.diterima,x.lalu.bayar].map(v=>ok(v)?Number(v):null):null,
         ragu:(Array.isArray(x.ragu)?x.ragu:[]).map(k=>AK[k]).filter(Boolean)}});
     if(!rows.length)throw{code:'empty'};
     const j=res.jumlah||{};
-    review={date:/^\d{4}-\d{2}-\d{2}$/.test(res.tanggal||'')?res.tanggal:date,rows,total:{p:ok(j.pendaftar)?+j.pendaftar:null,d:ok(j.diterima)?+j.diterima:null,b:ok(j.bayar)?+j.bayar:null},note:typeof res.catatan==='string'?res.catatan.slice(0,500):''};
+    const isoOk=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'');
+    const hasT=rows.some(r=>ok(r.t));
+    review={date:isoOk(res.tanggal)?res.tanggal:date,prevDate:isoOk(res.tanggal_lalu)&&rows.some(r=>r.prev)?res.tanggal_lalu:null,hasT,useT:hasT&&(S.sample||S.schools.some(s=>!(s.target>0))),rows,total:{p:ok(j.pendaftar)?+j.pendaftar:null,d:ok(j.diterima)?+j.diterima:null,b:ok(j.bayar)?+j.bayar:null},note:typeof res.catatan==='string'?res.catatan.slice(0,500):''};
     amsg={k:'ok',t:'Selesai dibaca: '+rows.length+' sekolah'+(res.tanggal?', tanggal laporan terbaca '+fd(review.date,true):'')+'. Periksa angkanya di bawah.'};
   }catch(e){
     const c=e&&e.code;
@@ -396,6 +414,11 @@ function saveWeek(){
   if(warn.length&&armed!=='save'){armed='save';amsg={k:'warn',t:'Perhatian: '+warn.join('; ')+'. Tekan "Ya, tetap simpan" bila sudah benar.'};renderAdmin();return}
   fresh.forEach((r,i)=>base.schools.push({id:'s'+Date.now().toString(36)+i,name:String(r.name).trim(),level:r.level,target:0}));
   const wr={};rows.forEach(r=>{const s=base.schools.find(s=>norm(s.name)===norm(r.name));if(r.level)s.level=r.level;wr[s.id]=[num(r.p),num(r.d),num(r.b)]});
+  if(review.hasT&&review.useT)rows.forEach(r=>{const s=base.schools.find(s=>norm(s.name)===norm(r.name));if(num(r.t)!=null)s.target=num(r.t)});
+  const sp=$('savePrev');
+  if(sp&&sp.checked&&review.prevDate&&review.prevDate<date&&!base.weeks.some(w=>w.date===review.prevDate)){const pr={};
+    rows.forEach(r=>{if(r.prev&&r.prev.some(ok)){const s=base.schools.find(s=>norm(s.name)===norm(r.name));pr[s.id]=r.prev}});
+    if(Object.keys(pr).length)base.weeks.push({date:review.prevDate,rows:pr})}
   base.weeks=base.weeks.filter(w=>w.date!==date);base.weeks.push({date,rows:wr});
   sel=null;publish(base,'data minggu '+fd(date,true));
 }
@@ -419,17 +442,59 @@ const FLOW=[
  ['Admin','Ringkasan WhatsApp 7 poin','Tekan "Salin ringkasan", lalu tempel di WhatsApp pimpinan.'],
  ['Pimpinan','Pimpinan menerima ringkasan','Pimpinan membaca ringkasan di WhatsApp dan bisa membuka link dashboard tanpa login, hanya untuk melihat.']];
 let flowOpen=false;
-const flowHTML=()=>'<section class="wrap"><details class="flow" id="flow"'+(flowOpen?' open':'')+'><summary>Alur aplikasi</summary><p class="sub" style="color:var(--mut);margin:0 0 14px">Dari sekolah mengirim data sampai ringkasan diterima pimpinan.</p><ol>'+
+const flowHTML=()=>'<section class="wrap"><details class="flow" id="flow"'+(flowOpen?' open':'')+'><summary>Alur aplikasi</summary><p class="sub" style="color:var(--mut);margin:0 0 14px">Dari sekolah mengirim data sampai ringkasan diterima pimpinan.</p><ol class="fl">'+
   FLOW.map((f,i)=>'<li><span class="n">'+(i+1)+'</span><h3><span class="who">'+f[0]+'</span>'+f[1]+'</h3><p>'+f[2]+'</p></li>').join('')+
   '</ol><div class="tm"><b>Waktu:</b> langkah 3 sampai 8 ditargetkan selesai di bawah 10 menit. Sebelumnya sekitar 120 menit.</div></details></section>';
 document.addEventListener('toggle',e=>{if(e.target.id==='flow')flowOpen=e.target.open},true);
+
+let guideOpen=false;
+const MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dEN=s=>{const x=pd(s);return String(x.getDate()).padStart(2,'0')+'-'+MEN[x.getMonth()]+'-'+String(x.getFullYear()).slice(2)};
+function exampleTable(){
+  const W=weeks();if(W.length<2)return null;
+  const c=calc(W.length-1),a=W[W.length-2].date,b=W[W.length-1].date;
+  const pf=v=>ok(v)?nf(v,2)+'%':'0,00%';
+  const rows=S.schools.map((s,i)=>{const r=c.rows[i];return[i+1,s.name.toUpperCase(),s.target||0,r.pp??0,r.dp??0,r.bp??0,r.p??0,r.d??0,r.b??0,pf(r.pct),r.gp??0,r.gd??0,r.gb??0,pf(ok(r.gb)&&r.bp?r.gb/r.bp*100:0),s.level]});
+  const sum=k=>rows.reduce((x,r)=>x+(+r[k]||0),0);
+  const T=c.tot,sb=sum(8),sb0=sum(5);
+  const jum=['','Jumlah',sum(2),sum(3),sum(4),sum(5),sum(6),sum(7),sum(8),pf(T.agg),sum(10),sum(11),sum(12),pf(sb0?(sb-sb0)/sb0*100:0)];
+  const H1=['NO','NAMA LEMDIK','TARGET SEKOLAH SEMENTARA',dEN(a),'',' ',dEN(b),'','','% ACH SUDAH BAYAR','DEVIASI TERHADAP MINGGU LALU','','','GROWTH (%)','AVG ACH (%)'];
+  const H2=['','','','PENDAFTAR','DITERIMA','SUDAH BAYAR','PENDAFTAR','DITERIMA','SUDAH BAYAR','','PENDAFTAR','DITERIMA','SUDAH BAYAR','',''];
+  const tsv=[H1,H2,...rows.map((r,i)=>{const o=r.slice(0,14);const first=i===0||rows[i-1][14]!==r[14];o.push(first?pf(c.lv[r[14]].avg):'');return o}),[...jum,'']].map(r=>r.join('\t')).join('\n');
+  let html='<table class="xt"><thead><tr><th rowspan="2">NO</th><th rowspan="2">NAMA LEMDIK</th><th rowspan="2">TARGET SEKOLAH SEMENTARA</th><th colspan="3">'+esc(dEN(a))+'</th><th colspan="3">'+esc(dEN(b))+'</th><th rowspan="2">% ACH SUDAH BAYAR</th><th colspan="3">DEVIASI TERHADAP MINGGU LALU</th><th rowspan="2">GROWTH (%)</th><th rowspan="2">AVG ACH (%)</th></tr><tr>'+
+    ['PENDAFTAR','DITERIMA','SUDAH BAYAR','PENDAFTAR','DITERIMA','SUDAH BAYAR','PENDAFTAR','DITERIMA','SUDAH BAYAR'].map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>';
+  rows.forEach((r,i)=>{const first=i===0||rows[i-1][14]!==r[14];const span=rows.filter(x=>x[14]===r[14]).length;
+    html+='<tr>'+r.slice(0,14).map(v=>'<td>'+esc(typeof v==='number'?nf(v):v)+'</td>').join('')+(first?'<td rowspan="'+span+'">'+esc(pf(c.lv[r[14]].avg))+'</td>':'')+'</tr>'});
+  html+='<tr class="sum">'+jum.map(v=>'<td>'+esc(typeof v==='number'?nf(v):v)+'</td>').join('')+'<td></td></tr></tbody></table>';
+  return{html,tsv};
+}
+const ADMIN_URL='https://claude.ai/artifact/RAKjUS2M4a1jEPwjrVtw2H#admin';
+const guideHTML=()=>{const ex=exampleTable();
+  return'<section class="wrap"><details class="flow guide" id="guide"'+(guideOpen?' open':'')+'><summary>Cara pakai</summary>'+
+  '<ol class="steps">'+[
+   ['Buka mode admin','Buka link claude.ai Bapak, lalu tekan "Mode admin" di bagian bawah halaman. Menyimpan data hanya bisa dari link itu, bukan dari versi Vercel.'],
+   ['Unggah gambar laporan','Pilih gambar laporan dari sistem pusat seperti contoh di bawah, lalu tekan "Baca angka dengan AI". AI mengambil angka dari blok tanggal paling kanan.'],
+   ['Periksa lalu simpan','Cocokkan tabel dengan gambar dan perbaiki sel kuning sampai jumlahnya cocok. Centang target dan minggu sebelumnya bila perlu, lalu tekan "Simpan minggu ini".'],
+   ['Salin ringkasan WA','Lihat dashboard, tekan "Salin ringkasan", lalu tempel di WhatsApp pimpinan.']
+  ].map((s,i)=>'<li><h3><b class="k">'+(i+1)+'</b>'+s[0]+'</h3><p>'+s[1]+'</p></li>').join('')+'</ol>'+
+  '<p style="margin:0"><a href="'+ADMIN_URL+'">Buka mode admin di claude.ai</a> <span class="note">(hanya bisa dibuka oleh akun Bapak)</span></p>'+
+  '<h3 style="font-size:22px;margin:20px 0 4px">Contoh format gambar laporan</h3>'+
+  '<p class="sub" style="color:var(--mut);margin:0">Gambar terbaca paling baik bila:</p><ul>'+
+  '<li>memuat nama sekolah, target, dan kolom Pendaftar, Diterima, Sudah Bayar per tanggal;</li>'+
+  '<li>boleh berisi dua tanggal berdampingan (minggu lalu dan minggu ini), seperti contoh;</li>'+
+  '<li>tangkapan layarnya utuh sampai baris Jumlah dan tidak buram. Boleh beberapa gambar untuk minggu yang sama.</li></ul>'+
+  (ex?(S.sample?'<p class="note">Angka di tabel contoh ini adalah data contoh.</p>':'')+'<div class="scroll">'+ex.html+'</div>'+
+    '<div class="row" style="margin-top:10px"><button data-act="copyex">Salin tabel contoh</button><span id="copiedEx" class="note" role="status"></span></div><textarea id="exTsv" readonly aria-hidden="true" tabindex="-1" style="position:absolute;left:-9999px">'+esc(ex.tsv)+'</textarea>':
+    '<p class="note">Tabel contoh muncul setelah ada data minimal 2 minggu.</p>')+
+  '</details></section>'};
+document.addEventListener('toggle',e=>{if(e.target.id==='guide')guideOpen=e.target.open},true);
 const isAdmin=()=>location.hash==='#admin';
 function render(){
   chartRO.disconnect();
   const W=weeks();
   $('root').innerHTML='<header class="top"><div class="wrap"><b>Rekap SPMB mingguan</b>'+
     (W.length?'<label for="wk">Minggu<select id="wk">'+W.slice().reverse().map(w=>'<option value="'+esc(w.date)+'"'+(w.date===sel?' selected':'')+'>'+esc(fd(w.date,true))+'</option>').join('')+'</select></label>':'')+
-    '</div></header>'+(isAdmin()?adminHTML():'')+viewHTML()+flowHTML()+
+    '</div></header>'+(isAdmin()?adminHTML():'')+viewHTML()+guideHTML()+flowHTML()+
     '<footer><div class="wrap row" style="justify-content:space-between"><span>Rekap 19 sekolah Telkom · warna: hijau ≥80%, kuning 50–79%, merah &lt;50% dari target RKA</span>'+(isAdmin()?'<a href="#">Tutup mode admin</a>':'<a href="#admin">Mode admin</a>')+'</div></footer>';
   if(sel&&$('wk'))$('wk').value=sel;
   if($('chart'))chartRO.observe($('chart').parentElement);
@@ -449,6 +514,8 @@ function bindFiles(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v,i=+b.dataset.i;
   if(a==='lv'){lvF=v;render()}
+  else if(a==='copyex'){const t=$('exTsv');const done=m=>{$('copiedEx').textContent=m};
+    try{navigator.clipboard.writeText(t.value).then(()=>done('Tersalin. Bisa ditempel di Excel atau Google Sheets.'),()=>done('Gagal menyalin. Pilih tabel lalu salin manual.'))}catch(err){done('Gagal menyalin. Pilih tabel lalu salin manual.')}}
   else if(a==='copy'){const t=$('waTxt');const done=m=>{$('copied').textContent=m};
     try{navigator.clipboard.writeText(t.value).then(()=>done('Tersalin. Tempel di WhatsApp.'),()=>{t.select();done('Teks sudah ditandai, tekan Salin di HP.')})}catch(err){t.select();done('Teks sudah ditandai, tekan Salin di HP.')}}
   else if(a==='tab'){tab=v;armed=null;amsg=null;if(v==='tg')draft=null;renderAdmin()}
@@ -470,6 +537,7 @@ document.addEventListener('input',e=>{const t=e.target;
     armed=null;const c=$('check');if(c)c.innerHTML=checkHTML()}
   else if(t.dataset.t!=null&&draft){draft[+t.dataset.i][t.dataset.t]=t.value}
   else if(t.id==='wDate'&&review)review.date=t.value;
+  else if(t.id==='useT'&&review)review.useT=t.checked;
 });
 document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='wk'){sel=t.value;render()}

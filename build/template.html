@@ -79,14 +79,25 @@ tr.g td:first-child{box-shadow:inset 4px 0 var(--ok)}tr.y td:first-child{box-sha
 .rev input.ragu{background:color-mix(in srgb,var(--warn) 30%,var(--bg));border-color:var(--warn)}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px}
 .thumbs img{height:84px;border-radius:6px;border:1px solid var(--rule)}
+.guide ol.steps{list-style:none;padding:0;margin:8px 0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.guide ol.steps li{background:var(--panel);border-radius:10px;padding:14px}
+.guide ol.steps b.k{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--teal);color:light-dark(#fff,#0d1416);align-items:center;justify-content:center;margin-right:8px}
+.guide ol.steps h3{font:600 17px/1.3 Inter,system-ui,sans-serif;margin:0 0 6px;display:flex;align-items:center}
+.guide ol.steps p{margin:0;color:var(--mut);font-size:15px}
+.guide ul{margin:6px 0 14px;padding-left:20px;color:var(--mut);font-size:15px}
+.xt{font-size:12px;white-space:nowrap}
+.xt th,.xt td{border:1px solid var(--rule);padding:4px 6px;text-align:center;color:var(--ink)}
+.xt thead th{background:color-mix(in srgb,var(--teal) 14%,var(--bg));font-weight:600}
+.xt td:nth-child(2){text-align:left}
+.xt tr.sum td{background:color-mix(in srgb,var(--warn) 22%,var(--bg));font-weight:600}
 .flow summary{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(24px,4vw,32px);color:var(--ink);gap:10px}
 .flow summary::after{content:"Buka";font:600 14px Inter,system-ui,sans-serif;color:var(--teal);margin-left:auto}
 .flow[open] summary::after{content:"Tutup"}
-.flow ol{list-style:none;margin:8px 0 0;padding:0;max-width:760px}
-.flow li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;position:relative;padding-bottom:18px}
-.flow li::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--rule)}
-.flow li:last-child::before{display:none}
-.flow .n{width:40px;height:40px;border-radius:50%;background:var(--teal);color:light-dark(#fff,#0d1416);display:flex;align-items:center;justify-content:center;font-weight:700;grid-row:span 2}
+.fl{list-style:none;margin:8px 0 0;padding:0;max-width:760px}
+.fl li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;position:relative;padding-bottom:18px}
+.fl li::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--rule)}
+.fl li:last-child::before{display:none}
+.fl .n{width:40px;height:40px;border-radius:50%;background:var(--teal);color:light-dark(#fff,#0d1416);display:flex;align-items:center;justify-content:center;font-weight:700;grid-row:span 2}
 .flow h3{font:600 17px/1.3 Inter,system-ui,sans-serif;margin:8px 0 4px}
 .flow p{margin:0;color:var(--mut);font-size:15px}
 .flow .who{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;margin-right:6px;vertical-align:2px;background:var(--panel);color:var(--ink);border:1px solid var(--rule)}
@@ -288,13 +299,16 @@ function reviewHTML(){
     '<p class="note" style="margin-top:0">Cocokkan dengan gambar. Sel kuning berarti AI ragu membacanya.'+(ragu?' Ada '+ragu+' sel kuning.':'')+'</p>'+
     (review.note?'<div class="msg">Catatan AI: '+esc(review.note)+'</div>':'')+
     '<datalist id="known">'+S.schools.map(s=>'<option value="'+esc(s.name)+'">').join('')+'</datalist>'+
-    '<table class="stack rev"><thead><tr><th>Sekolah</th><th>Jenjang</th><th>Pendaftar</th><th>Diterima</th><th>Sudah Bayar</th><th></th></tr></thead><tbody>'+
+    '<table class="stack rev"><thead><tr><th>Sekolah</th><th>Jenjang</th>'+(review.hasT?'<th>Target (gambar)</th>':'')+'<th>Pendaftar</th><th>Diterima</th><th>Sudah Bayar</th><th></th></tr></thead><tbody>'+
     review.rows.map((r,i)=>'<tr><td><input list="known" data-r="name" data-i="'+i+'" value="'+esc(r.name)+'" aria-label="Nama sekolah">'+(!known.has(norm(r.name))?'<small class="down">Belum ada di daftar target</small>':'')+'</td>'+
       '<td><select data-r="level" data-i="'+i+'" aria-label="Jenjang"><option value="">?</option>'+LV.map(l=>'<option'+(r.level===l?' selected':'')+'>'+l+'</option>').join('')+'</select></td>'+
+      (review.hasT?'<td><input inputmode="numeric" data-r="t" data-i="'+i+'" value="'+esc(r.t??'')+'" aria-label="Target"></td>':'')+
       ['p','d','b'].map(k=>'<td><input inputmode="numeric" data-r="'+k+'" data-i="'+i+'" value="'+esc(r[k]??'')+'" class="'+((r.ragu||[]).includes(k)||num(r[k])==null?'ragu':'')+'" aria-label="'+k+'"></td>').join('')+
       '<td><button data-act="rdel" data-i="'+i+'" aria-label="Hapus baris">✕</button></td></tr>').join('')+
     '</tbody></table><div class="row" style="margin-top:8px"><button data-act="radd">Tambah baris</button></div>'+
     '<div class="msg" id="check">'+checkHTML()+'</div>'+
+    (review.hasT?'<label class="row" style="margin:8px 0"><input type="checkbox" id="useT"'+(review.useT?' checked':'')+' style="min-height:24px;width:24px"> Pakai kolom target dari gambar sebagai target RKA</label>':'')+
+    (review.prevDate&&!S.weeks.some(w=>w.date===review.prevDate)&&!S.sample||review.prevDate&&S.sample?'<label class="row" style="margin:8px 0"><input type="checkbox" id="savePrev" checked style="min-height:24px;width:24px"> Simpan juga data minggu sebelumnya ('+esc(fd(review.prevDate,true))+') dari gambar yang sama</label>':'')+
     '<div class="row"><button class="pri" data-act="save"'+(busy?' disabled':'')+'>'+(armed==='save'?'Ya, tetap simpan':'Simpan minggu ini')+'</button><button data-act="rcancel">Batal</button></div>';
 }
 const AK={pendaftar:'p',diterima:'d',bayar:'b'};
@@ -318,19 +332,23 @@ async function readAI(){
 '3. Jenjang diambil dari judul tabel, kolom jenjang, atau awalan nama sekolah. Bila tidak jelas, isi null.\n'+
 '4. Baris Jumlah/Total jangan dimasukkan sebagai sekolah; salin angkanya ke "jumlah". Bila ada subtotal per jenjang, abaikan subtotal dan ambil total keseluruhan bila ada.\n'+
 '5. Bila ada beberapa gambar, gabungkan semuanya dan jangan hitung sekolah yang sama dua kali.\n'+
-'6. Abaikan kolom lain seperti target, kuota, AVG ACH, atau persen.\n'+
-'7. Bila tanggal laporan tertulis di gambar, isi "tanggal" dalam format YYYY-MM-DD; bila tidak ada, null.\n'+
+'6. Laporan biasanya memuat DUA blok tanggal berdampingan, masing-masing berkolom PENDAFTAR, DITERIMA, SUDAH BAYAR. Blok paling kanan (tanggal terbaru) adalah minggu ini: isi "pendaftar","diterima","bayar" dari blok itu dan "tanggal" dari judul blok itu. Blok sebelumnya isi ke "lalu" tiap sekolah dan "tanggal_lalu". Bila hanya ada satu blok, "lalu" dan "tanggal_lalu" null.\n'+
+'7. Tanggal ditulis YYYY-MM-DD; tahun dua digit seperti 26 berarti 2026 (contoh 04-Dec-26 menjadi 2026-12-04). Bila tidak ada tanggal, null.\n'+
+'7b. Salin juga kolom target sekolah (misalnya "TARGET SEKOLAH SEMENTARA") ke "target". Abaikan kolom % ACH, DEVIASI, GROWTH, AVG ACH, dan baris Prosentase.\n'+
 (known.length?'8. Daftar sekolah yang sudah dikenal: '+known.join('; ')+'. Bila sekolah di gambar adalah sekolah yang sama, pakai nama persis dari daftar ini (tanpa jenjang dalam kurung).\n':'8. Tulis nama sekolah dengan format "SD Telkom Bandung" (jenjang, Telkom, kota) bila sesuai.\n')+
-'Jawab HANYA dengan JSON berbentuk:\n{"tanggal":null,"sekolah":[{"nama":"SMK Telkom Malang","jenjang":"SMK","pendaftar":0,"diterima":0,"bayar":0,"ragu":[]}],"jumlah":{"pendaftar":null,"diterima":null,"bayar":null},"catatan":"hal yang perlu diperiksa manusia, kosongkan bila tidak ada"}';
+'Jawab HANYA dengan JSON berbentuk:\n{"tanggal":null,"tanggal_lalu":null,"sekolah":[{"nama":"SMK Telkom Malang","jenjang":"SMK","target":0,"pendaftar":0,"diterima":0,"bayar":0,"lalu":{"pendaftar":0,"diterima":0,"bayar":0},"ragu":[]}],"jumlah":{"pendaftar":null,"diterima":null,"bayar":null},"catatan":"hal yang perlu diperiksa manusia, kosongkan bila tidak ada"}';
     const res=await sample.json(prompt,{images:imgs,modelTier:'complex'});
     const kn=S.schools;
     const rows=(res&&Array.isArray(res.sekolah)?res.sekolah:[]).map(x=>{const m=kn.find(s=>norm(s.name)===norm(x.nama));
       return{name:m?m.name:String(x.nama||''),level:LV.includes(x.jenjang)?x.jenjang:(m?m.level:(LV.find(l=>norm(x.nama).startsWith(norm(l)))||'')),
-        p:ok(x.pendaftar)?Number(x.pendaftar):null,d:ok(x.diterima)?Number(x.diterima):null,b:ok(x.bayar)?Number(x.bayar):null,
+        p:ok(x.pendaftar)?Number(x.pendaftar):null,d:ok(x.diterima)?Number(x.diterima):null,b:ok(x.bayar)?Number(x.bayar):null,t:ok(x.target)?Number(x.target):null,
+        prev:x.lalu&&typeof x.lalu==='object'?[x.lalu.pendaftar,x.lalu.diterima,x.lalu.bayar].map(v=>ok(v)?Number(v):null):null,
         ragu:(Array.isArray(x.ragu)?x.ragu:[]).map(k=>AK[k]).filter(Boolean)}});
     if(!rows.length)throw{code:'empty'};
     const j=res.jumlah||{};
-    review={date:/^\d{4}-\d{2}-\d{2}$/.test(res.tanggal||'')?res.tanggal:date,rows,total:{p:ok(j.pendaftar)?+j.pendaftar:null,d:ok(j.diterima)?+j.diterima:null,b:ok(j.bayar)?+j.bayar:null},note:typeof res.catatan==='string'?res.catatan.slice(0,500):''};
+    const isoOk=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'');
+    const hasT=rows.some(r=>ok(r.t));
+    review={date:isoOk(res.tanggal)?res.tanggal:date,prevDate:isoOk(res.tanggal_lalu)&&rows.some(r=>r.prev)?res.tanggal_lalu:null,hasT,useT:hasT&&(S.sample||S.schools.some(s=>!(s.target>0))),rows,total:{p:ok(j.pendaftar)?+j.pendaftar:null,d:ok(j.diterima)?+j.diterima:null,b:ok(j.bayar)?+j.bayar:null},note:typeof res.catatan==='string'?res.catatan.slice(0,500):''};
     amsg={k:'ok',t:'Selesai dibaca: '+rows.length+' sekolah'+(res.tanggal?', tanggal laporan terbaca '+fd(review.date,true):'')+'. Periksa angkanya di bawah.'};
   }catch(e){
     const c=e&&e.code;
@@ -391,6 +409,11 @@ function saveWeek(){
   if(warn.length&&armed!=='save'){armed='save';amsg={k:'warn',t:'Perhatian: '+warn.join('; ')+'. Tekan "Ya, tetap simpan" bila sudah benar.'};renderAdmin();return}
   fresh.forEach((r,i)=>base.schools.push({id:'s'+Date.now().toString(36)+i,name:String(r.name).trim(),level:r.level,target:0}));
   const wr={};rows.forEach(r=>{const s=base.schools.find(s=>norm(s.name)===norm(r.name));if(r.level)s.level=r.level;wr[s.id]=[num(r.p),num(r.d),num(r.b)]});
+  if(review.hasT&&review.useT)rows.forEach(r=>{const s=base.schools.find(s=>norm(s.name)===norm(r.name));if(num(r.t)!=null)s.target=num(r.t)});
+  const sp=$('savePrev');
+  if(sp&&sp.checked&&review.prevDate&&review.prevDate<date&&!base.weeks.some(w=>w.date===review.prevDate)){const pr={};
+    rows.forEach(r=>{if(r.prev&&r.prev.some(ok)){const s=base.schools.find(s=>norm(s.name)===norm(r.name));pr[s.id]=r.prev}});
+    if(Object.keys(pr).length)base.weeks.push({date:review.prevDate,rows:pr})}
   base.weeks=base.weeks.filter(w=>w.date!==date);base.weeks.push({date,rows:wr});
   sel=null;publish(base,'data minggu '+fd(date,true));
 }
@@ -414,17 +437,59 @@ const FLOW=[
  ['Admin','Ringkasan WhatsApp 7 poin','Tekan "Salin ringkasan", lalu tempel di WhatsApp pimpinan.'],
  ['Pimpinan','Pimpinan menerima ringkasan','Pimpinan membaca ringkasan di WhatsApp dan bisa membuka link dashboard tanpa login, hanya untuk melihat.']];
 let flowOpen=false;
-const flowHTML=()=>'<section class="wrap"><details class="flow" id="flow"'+(flowOpen?' open':'')+'><summary>Alur aplikasi</summary><p class="sub" style="color:var(--mut);margin:0 0 14px">Dari sekolah mengirim data sampai ringkasan diterima pimpinan.</p><ol>'+
+const flowHTML=()=>'<section class="wrap"><details class="flow" id="flow"'+(flowOpen?' open':'')+'><summary>Alur aplikasi</summary><p class="sub" style="color:var(--mut);margin:0 0 14px">Dari sekolah mengirim data sampai ringkasan diterima pimpinan.</p><ol class="fl">'+
   FLOW.map((f,i)=>'<li><span class="n">'+(i+1)+'</span><h3><span class="who">'+f[0]+'</span>'+f[1]+'</h3><p>'+f[2]+'</p></li>').join('')+
   '</ol><div class="tm"><b>Waktu:</b> langkah 3 sampai 8 ditargetkan selesai di bawah 10 menit. Sebelumnya sekitar 120 menit.</div></details></section>';
 document.addEventListener('toggle',e=>{if(e.target.id==='flow')flowOpen=e.target.open},true);
+
+let guideOpen=false;
+const MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dEN=s=>{const x=pd(s);return String(x.getDate()).padStart(2,'0')+'-'+MEN[x.getMonth()]+'-'+String(x.getFullYear()).slice(2)};
+function exampleTable(){
+  const W=weeks();if(W.length<2)return null;
+  const c=calc(W.length-1),a=W[W.length-2].date,b=W[W.length-1].date;
+  const pf=v=>ok(v)?nf(v,2)+'%':'0,00%';
+  const rows=S.schools.map((s,i)=>{const r=c.rows[i];return[i+1,s.name.toUpperCase(),s.target||0,r.pp??0,r.dp??0,r.bp??0,r.p??0,r.d??0,r.b??0,pf(r.pct),r.gp??0,r.gd??0,r.gb??0,pf(ok(r.gb)&&r.bp?r.gb/r.bp*100:0),s.level]});
+  const sum=k=>rows.reduce((x,r)=>x+(+r[k]||0),0);
+  const T=c.tot,sb=sum(8),sb0=sum(5);
+  const jum=['','Jumlah',sum(2),sum(3),sum(4),sum(5),sum(6),sum(7),sum(8),pf(T.agg),sum(10),sum(11),sum(12),pf(sb0?(sb-sb0)/sb0*100:0)];
+  const H1=['NO','NAMA LEMDIK','TARGET SEKOLAH SEMENTARA',dEN(a),'',' ',dEN(b),'','','% ACH SUDAH BAYAR','DEVIASI TERHADAP MINGGU LALU','','','GROWTH (%)','AVG ACH (%)'];
+  const H2=['','','','PENDAFTAR','DITERIMA','SUDAH BAYAR','PENDAFTAR','DITERIMA','SUDAH BAYAR','','PENDAFTAR','DITERIMA','SUDAH BAYAR','',''];
+  const tsv=[H1,H2,...rows.map((r,i)=>{const o=r.slice(0,14);const first=i===0||rows[i-1][14]!==r[14];o.push(first?pf(c.lv[r[14]].avg):'');return o}),[...jum,'']].map(r=>r.join('\t')).join('\n');
+  let html='<table class="xt"><thead><tr><th rowspan="2">NO</th><th rowspan="2">NAMA LEMDIK</th><th rowspan="2">TARGET SEKOLAH SEMENTARA</th><th colspan="3">'+esc(dEN(a))+'</th><th colspan="3">'+esc(dEN(b))+'</th><th rowspan="2">% ACH SUDAH BAYAR</th><th colspan="3">DEVIASI TERHADAP MINGGU LALU</th><th rowspan="2">GROWTH (%)</th><th rowspan="2">AVG ACH (%)</th></tr><tr>'+
+    ['PENDAFTAR','DITERIMA','SUDAH BAYAR','PENDAFTAR','DITERIMA','SUDAH BAYAR','PENDAFTAR','DITERIMA','SUDAH BAYAR'].map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>';
+  rows.forEach((r,i)=>{const first=i===0||rows[i-1][14]!==r[14];const span=rows.filter(x=>x[14]===r[14]).length;
+    html+='<tr>'+r.slice(0,14).map(v=>'<td>'+esc(typeof v==='number'?nf(v):v)+'</td>').join('')+(first?'<td rowspan="'+span+'">'+esc(pf(c.lv[r[14]].avg))+'</td>':'')+'</tr>'});
+  html+='<tr class="sum">'+jum.map(v=>'<td>'+esc(typeof v==='number'?nf(v):v)+'</td>').join('')+'<td></td></tr></tbody></table>';
+  return{html,tsv};
+}
+const ADMIN_URL='https://claude.ai/artifact/RAKjUS2M4a1jEPwjrVtw2H#admin';
+const guideHTML=()=>{const ex=exampleTable();
+  return'<section class="wrap"><details class="flow guide" id="guide"'+(guideOpen?' open':'')+'><summary>Cara pakai</summary>'+
+  '<ol class="steps">'+[
+   ['Buka mode admin','Buka link claude.ai Bapak, lalu tekan "Mode admin" di bagian bawah halaman. Menyimpan data hanya bisa dari link itu, bukan dari versi Vercel.'],
+   ['Unggah gambar laporan','Pilih gambar laporan dari sistem pusat seperti contoh di bawah, lalu tekan "Baca angka dengan AI". AI mengambil angka dari blok tanggal paling kanan.'],
+   ['Periksa lalu simpan','Cocokkan tabel dengan gambar dan perbaiki sel kuning sampai jumlahnya cocok. Centang target dan minggu sebelumnya bila perlu, lalu tekan "Simpan minggu ini".'],
+   ['Salin ringkasan WA','Lihat dashboard, tekan "Salin ringkasan", lalu tempel di WhatsApp pimpinan.']
+  ].map((s,i)=>'<li><h3><b class="k">'+(i+1)+'</b>'+s[0]+'</h3><p>'+s[1]+'</p></li>').join('')+'</ol>'+
+  '<p style="margin:0"><a href="'+ADMIN_URL+'">Buka mode admin di claude.ai</a> <span class="note">(hanya bisa dibuka oleh akun Bapak)</span></p>'+
+  '<h3 style="font-size:22px;margin:20px 0 4px">Contoh format gambar laporan</h3>'+
+  '<p class="sub" style="color:var(--mut);margin:0">Gambar terbaca paling baik bila:</p><ul>'+
+  '<li>memuat nama sekolah, target, dan kolom Pendaftar, Diterima, Sudah Bayar per tanggal;</li>'+
+  '<li>boleh berisi dua tanggal berdampingan (minggu lalu dan minggu ini), seperti contoh;</li>'+
+  '<li>tangkapan layarnya utuh sampai baris Jumlah dan tidak buram. Boleh beberapa gambar untuk minggu yang sama.</li></ul>'+
+  (ex?(S.sample?'<p class="note">Angka di tabel contoh ini adalah data contoh.</p>':'')+'<div class="scroll">'+ex.html+'</div>'+
+    '<div class="row" style="margin-top:10px"><button data-act="copyex">Salin tabel contoh</button><span id="copiedEx" class="note" role="status"></span></div><textarea id="exTsv" readonly aria-hidden="true" tabindex="-1" style="position:absolute;left:-9999px">'+esc(ex.tsv)+'</textarea>':
+    '<p class="note">Tabel contoh muncul setelah ada data minimal 2 minggu.</p>')+
+  '</details></section>'};
+document.addEventListener('toggle',e=>{if(e.target.id==='guide')guideOpen=e.target.open},true);
 const isAdmin=()=>location.hash==='#admin';
 function render(){
   chartRO.disconnect();
   const W=weeks();
   $('root').innerHTML='<header class="top"><div class="wrap"><b>Rekap SPMB mingguan</b>'+
     (W.length?'<label for="wk">Minggu<select id="wk">'+W.slice().reverse().map(w=>'<option value="'+esc(w.date)+'"'+(w.date===sel?' selected':'')+'>'+esc(fd(w.date,true))+'</option>').join('')+'</select></label>':'')+
-    '</div></header>'+(isAdmin()?adminHTML():'')+viewHTML()+flowHTML()+
+    '</div></header>'+(isAdmin()?adminHTML():'')+viewHTML()+guideHTML()+flowHTML()+
     '<footer><div class="wrap row" style="justify-content:space-between"><span>Rekap 19 sekolah Telkom · warna: hijau ≥80%, kuning 50–79%, merah &lt;50% dari target RKA</span>'+(isAdmin()?'<a href="#">Tutup mode admin</a>':'<a href="#admin">Mode admin</a>')+'</div></footer>';
   if(sel&&$('wk'))$('wk').value=sel;
   if($('chart'))chartRO.observe($('chart').parentElement);
@@ -444,6 +509,8 @@ function bindFiles(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v,i=+b.dataset.i;
   if(a==='lv'){lvF=v;render()}
+  else if(a==='copyex'){const t=$('exTsv');const done=m=>{$('copiedEx').textContent=m};
+    try{navigator.clipboard.writeText(t.value).then(()=>done('Tersalin. Bisa ditempel di Excel atau Google Sheets.'),()=>done('Gagal menyalin. Pilih tabel lalu salin manual.'))}catch(err){done('Gagal menyalin. Pilih tabel lalu salin manual.')}}
   else if(a==='copy'){const t=$('waTxt');const done=m=>{$('copied').textContent=m};
     try{navigator.clipboard.writeText(t.value).then(()=>done('Tersalin. Tempel di WhatsApp.'),()=>{t.select();done('Teks sudah ditandai, tekan Salin di HP.')})}catch(err){t.select();done('Teks sudah ditandai, tekan Salin di HP.')}}
   else if(a==='tab'){tab=v;armed=null;amsg=null;if(v==='tg')draft=null;renderAdmin()}
@@ -465,6 +532,7 @@ document.addEventListener('input',e=>{const t=e.target;
     armed=null;const c=$('check');if(c)c.innerHTML=checkHTML()}
   else if(t.dataset.t!=null&&draft){draft[+t.dataset.i][t.dataset.t]=t.value}
   else if(t.id==='wDate'&&review)review.date=t.value;
+  else if(t.id==='useT'&&review)review.useT=t.checked;
 });
 document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='wk'){sel=t.value;render()}

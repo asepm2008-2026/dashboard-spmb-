@@ -1,9 +1,9 @@
 import json, random, datetime
 random.seed(7)
-L={'SD':['SD Telkom Batam','SD Telkom Padang','SD Telkom Makassar'],
-   'SMP':['SMP Telkom Purwokerto','SMP Telkom Bandung','SMP Telkom Padang','SMP Telkom Batam'],
+L={'SD':['SD Telkom Batam','SD Telkom Makassar','SD Telkom Padang'],
+   'SMP':['SMP Telkom Bandung','SMP Telkom Makassar','SMP Telkom Purwokerto','SMP Telkom Padang'],
    'SMA':['SMA Telkom Bandung'],
-   'SMK':['SMK Telkom Medan','SMK Telkom Medan 2','SMK Telkom Lampung','SMK Telkom Banjarbaru','SMK Telkom Makassar','SMK Telkom Bandung','SMK Pariwisata Telkom Bandung','SMK Telkom Jakarta','SMK Telkom Purwokerto','SMK Telkom Malang','SMK Telkom Sidoarjo']}
+   'SMK':['SMK Telkom 1 Medan','SMK Telkom 2 Medan','SMK Telkom Jakarta','SMK Telkom Bandung','SMK Pariwisata Telkom Bandung','SMK Telkom Purwokerto','SMK Telkom Malang','SMK Telkom Sidoarjo','SMK Telkom Banjarbaru','SMK Telkom Makassar','SMK Telkom Lampung']}
 TR={'SD':(110,190),'SMP':(150,260),'SMA':(150,300),'SMK':(260,450)}
 FIN={'SD':(0.45,0.85),'SMP':(0.7,1.05),'SMA':(0.2,0.45),'SMK':(0.22,0.5)}
 schools=[];i=0
