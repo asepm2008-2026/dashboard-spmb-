@@ -79,6 +79,18 @@ tr.g td:first-child{box-shadow:inset 4px 0 var(--ok)}tr.y td:first-child{box-sha
 .rev input.ragu{background:color-mix(in srgb,var(--warn) 30%,var(--bg));border-color:var(--warn)}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px}
 .thumbs img{height:84px;border-radius:6px;border:1px solid var(--rule)}
+.flow summary{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(24px,4vw,32px);color:var(--ink);gap:10px}
+.flow summary::after{content:"Buka";font:600 14px Inter,system-ui,sans-serif;color:var(--teal);margin-left:auto}
+.flow[open] summary::after{content:"Tutup"}
+.flow ol{list-style:none;margin:8px 0 0;padding:0;max-width:760px}
+.flow li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;position:relative;padding-bottom:18px}
+.flow li::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--rule)}
+.flow li:last-child::before{display:none}
+.flow .n{width:40px;height:40px;border-radius:50%;background:var(--teal);color:light-dark(#fff,#0d1416);display:flex;align-items:center;justify-content:center;font-weight:700;grid-row:span 2}
+.flow h3{font:600 17px/1.3 Inter,system-ui,sans-serif;margin:8px 0 4px}
+.flow p{margin:0;color:var(--mut);font-size:15px}
+.flow .who{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;margin-right:6px;vertical-align:2px;background:var(--panel);color:var(--ink);border:1px solid var(--rule)}
+.flow .tm{background:var(--panel);border-radius:10px;padding:12px 14px;margin-top:4px;max-width:760px;font-size:15px}
 footer{padding:24px 0 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--rule)}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--teal)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:12px}.stack td:first-child::before{display:none}.rev.stack td{padding-inline-start:8em}.rev.stack td:first-child{padding-inline-start:8em}.rev.stack td:first-child::before{display:block}}
@@ -390,13 +402,29 @@ function saveTargets(){
 }
 
 /* ---------- render & events ---------- */
+
+const FLOW=[
+ ['Sekolah','Sekolah mengisi data','19 operator sekolah memasukkan Pendaftar, Diterima, dan Sudah Bayar ke sistem pusat.'],
+ ['Sistem pusat','Sistem pusat membuat gambar laporan','Laporan berupa gambar berisi angka per sekolah, tanpa data pribadi. Tidak bisa diekspor ke Excel.'],
+ ['Admin','Admin mengunggah gambar','Di Mode admin (link claude.ai), pilih gambar laporan lalu tekan "Baca angka dengan AI".'],
+ ['AI','AI membaca angka per sekolah','Pendaftar, Diterima, dan Sudah Bayar dibaca untuk tiap sekolah. Sel kuning berarti AI ragu. Jumlahnya dicocokkan dengan baris Jumlah di gambar.'],
+ ['Admin','Admin memeriksa dan mengoreksi','Cocokkan tabel dengan gambar, perbaiki angka yang salah, terutama sel kuning.'],
+ ['Admin','Simpan minggu ini','Data tersimpan sebagai riwayat mingguan. Target RKA cukup diisi sekali setahun.'],
+ ['Aplikasi','Dashboard menghitung otomatis','Kartu SD, SMP, SMA, SMK, dan Total dengan dua cara hitung beserta selisih dari minggu lalu, grafik tren sejak 28 Agustus, dan tabel sekolah: hijau 80% ke atas, kuning 50–79%, merah di bawah 50%.'],
+ ['Admin','Ringkasan WhatsApp 7 poin','Tekan "Salin ringkasan", lalu tempel di WhatsApp pimpinan.'],
+ ['Pimpinan','Pimpinan menerima ringkasan','Pimpinan membaca ringkasan di WhatsApp dan bisa membuka link dashboard tanpa login, hanya untuk melihat.']];
+let flowOpen=false;
+const flowHTML=()=>'<section class="wrap"><details class="flow" id="flow"'+(flowOpen?' open':'')+'><summary>Alur aplikasi</summary><p class="sub" style="color:var(--mut);margin:0 0 14px">Dari sekolah mengirim data sampai ringkasan diterima pimpinan.</p><ol>'+
+  FLOW.map((f,i)=>'<li><span class="n">'+(i+1)+'</span><h3><span class="who">'+f[0]+'</span>'+f[1]+'</h3><p>'+f[2]+'</p></li>').join('')+
+  '</ol><div class="tm"><b>Waktu:</b> langkah 3 sampai 8 ditargetkan selesai di bawah 10 menit. Sebelumnya sekitar 120 menit.</div></details></section>';
+document.addEventListener('toggle',e=>{if(e.target.id==='flow')flowOpen=e.target.open},true);
 const isAdmin=()=>location.hash==='#admin';
 function render(){
   chartRO.disconnect();
   const W=weeks();
   $('root').innerHTML='<header class="top"><div class="wrap"><b>Rekap SPMB mingguan</b>'+
     (W.length?'<label for="wk">Minggu<select id="wk">'+W.slice().reverse().map(w=>'<option value="'+esc(w.date)+'"'+(w.date===sel?' selected':'')+'>'+esc(fd(w.date,true))+'</option>').join('')+'</select></label>':'')+
-    '</div></header>'+(isAdmin()?adminHTML():'')+viewHTML()+
+    '</div></header>'+(isAdmin()?adminHTML():'')+viewHTML()+flowHTML()+
     '<footer><div class="wrap row" style="justify-content:space-between"><span>Rekap 19 sekolah Telkom · warna: hijau ≥80%, kuning 50–79%, merah &lt;50% dari target RKA</span>'+(isAdmin()?'<a href="#">Tutup mode admin</a>':'<a href="#admin">Mode admin</a>')+'</div></footer>';
   if(sel&&$('wk'))$('wk').value=sel;
   if($('chart'))chartRO.observe($('chart').parentElement);
